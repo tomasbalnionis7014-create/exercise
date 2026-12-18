@@ -6,8 +6,8 @@ for (let i = 4; i <= 10; i += 0.5) {
 function LogSetForm() {
   return (
     <form>
-      <label>Log your set</label>
-      <select>
+      <label htmlFor="LogSet">Log your set</label>
+      <select id="LogSet">
         <option value="">Select lift type</option>
         <option value="bench">Bench Press</option>
         <option value="squat">Squat</option>
