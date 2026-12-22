@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 
-const rpe = [];
+const rpeOptions: number[] = [];
 for (let i = 4; i <= 10; i += 0.5) {
-  rpe.push(i);
+  rpeOptions.push(i);
 }
 
 function LogSetForm() {
@@ -12,12 +12,19 @@ function LogSetForm() {
   const [reps, setReps] = useState("");
   const [rpeValue, setRpeValue] = useState("");
 
-  function handleSubmit(e) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log("liftType", liftType);
-    console.log("weight", weight);
-    console.log("reps", reps);
-    console.log("rpeValue", rpeValue);
+    const loggedSet = {
+      lift: liftType,
+      weight: Number(weight),
+      reps: Number(reps),
+      rpe: Number(rpeValue),
+    };
+    console.log(loggedSet);
+    setLiftType("");
+    setWeight("");
+    setReps("");
+    setRpeValue("");
   }
   return (
     <form onSubmit={handleSubmit}>
@@ -60,7 +67,7 @@ function LogSetForm() {
         onChange={(e) => setRpeValue(e.target.value)}
       >
         <option value="">Select RPE</option>
-        {rpe.map((value) => (
+        {rpeOptions.map((value) => (
           <option key={value} value={value}>
             {value}
           </option>
