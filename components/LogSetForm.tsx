@@ -11,9 +11,28 @@ function LogSetForm() {
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
   const [rpeValue, setRpeValue] = useState("");
+  const [error, setError] = useState("");
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (liftType === "") {
+      setError("Please select a lift.");
+      return;
+    }
+    if (Number(weight) <= 0) {
+      setError("Please enter a valid weight.");
+      return;
+    }
+    if (Number(reps) <= 0 || Number.isInteger(Number(reps)) === false) {
+      setError("Please enter a valid number of reps.");
+      return;
+    }
+    if (Number(rpeValue) < 4 || Number(rpeValue) > 10) {
+      setError("Please enter a valid rpe value.");
+      return;
+    }
+    setError("");
+
     const loggedSet = {
       lift: liftType,
       weight: Number(weight),
@@ -27,7 +46,7 @@ function LogSetForm() {
     setRpeValue("");
   }
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <label htmlFor="LogSet">Log your set</label>
       <select
         id="LogSet"
@@ -73,7 +92,7 @@ function LogSetForm() {
           </option>
         ))}
       </select>
-
+      {error && <p>{error}</p>}
       <button type="submit">Submit your set</button>
     </form>
   );
